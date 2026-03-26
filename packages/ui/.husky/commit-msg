@@ -1,0 +1,19 @@
+# Commit message hook for Nesvel monorepo
+# Validates commit messages against conventional commits spec
+
+echo "🔍 Validating commit message..."
+
+# Run commitlint on the commit message
+pnpm dlx commitlint --edit "$1"
+
+# Check the exit code
+if [ $? -ne 0 ]; then
+  echo "❌ Commit message validation failed."
+  echo "Please follow the conventional commits format:"
+  echo "  <type>(<scope>): <subject>"
+  echo ""
+  echo "Example: feat(api): add user authentication"
+  exit 1
+fi
+
+echo "✅ Commit message is valid!"

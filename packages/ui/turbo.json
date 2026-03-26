@@ -1,0 +1,33 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "inputs": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "src/**/*.css",
+        "tsup.config.ts",
+        "package.json"
+      ],
+      "outputs": ["dist/**", ".tsup/**"],
+      "cache": true,
+      "dependsOn": ["^build"],
+      "env": ["NODE_ENV", "NODE_OPTIONS"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "type-check": {
+      "inputs": ["src/**/*.ts", "src/**/*.tsx", "tsconfig.json"],
+      "outputs": [],
+      "cache": true
+    },
+    "lint": {
+      "inputs": ["src/**/*.ts", "src/**/*.tsx", ".eslintrc.json"],
+      "outputs": [],
+      "cache": true
+    }
+  }
+}

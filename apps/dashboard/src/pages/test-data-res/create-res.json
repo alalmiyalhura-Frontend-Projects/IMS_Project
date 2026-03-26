@@ -1,0 +1,100 @@
+{
+  "resource": "users",
+  "label": "Create User",
+  "endpoint": "/api/v1/users",
+  "scene": "create",
+  "layout": {
+    "type": "tabs",
+    "tabs": [
+      {
+        "key": "basic_info",
+        "label": "Basic Information",
+        "sections": [
+          {
+            "key": "user_details",
+            "label": "User Details",
+            "fields": [
+              {
+                "key": "name",
+                "name": "name",
+                "type": "string",
+                "label": "Full Name",
+                "placeholder": "Enter full name",
+                "required": true,
+                "validation": ["required", "min:2", "max:100"],
+                "help_text": "Please enter the user's full name"
+              },
+              {
+                "key": "email",
+                "name": "email",
+                "type": "string",
+                "label": "Email Address",
+                "placeholder": "Enter email address",
+                "required": true,
+                "validation": ["required", "email"],
+                "help_text": "We'll use this email for account notifications"
+              },
+              {
+                "key": "password",
+                "name": "password",
+                "type": "string",
+                "label": "Password",
+                "placeholder": "Enter secure password",
+                "required": true,
+                "validation": ["required", "min:8"],
+                "help_text": "Password must be at least 8 characters long"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "permissions",
+        "label": "Permissions",
+        "sections": [
+          {
+            "key": "role_settings",
+            "label": "Role Assignment",
+            "fields": [
+              {
+                "key": "role",
+                "name": "role",
+                "type": "string",
+                "label": "User Role",
+                "required": true,
+                "default_value": "user",
+                "options": [
+                  { "value": "user", "label": "Regular User" },
+                  { "value": "moderator", "label": "Moderator" },
+                  { "value": "admin", "label": "Administrator" }
+                ],
+                "help_text": "Select the appropriate role for this user"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "actions": [
+    {
+      "key": "save",
+      "label": "Create User",
+      "type": "primary",
+      "icon": "save",
+      "method": "post"
+    },
+    {
+      "key": "cancel",
+      "label": "Cancel",
+      "type": "secondary",
+      "route": "/users"
+    }
+  ],
+  "meta": {
+    "resource": "users",
+    "scene": "create",
+    "version": "1.0.0",
+    "timestamp": "2024-01-01T00:00:00Z"
+  }
+}

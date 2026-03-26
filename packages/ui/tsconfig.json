@@ -1,0 +1,32 @@
+{
+  "extends": "@nesvel/typescript-config/react-lib",
+  "compilerOptions": {
+    "outDir": "dist",
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@resolvers/*": ["./src/resolvers/*"],
+      "@resolvers": ["./src/resolvers/index.ts"],
+      "@hooks/*": ["./src/hooks/*"],
+      "@hooks": ["./src/hooks/index.ts"],
+      "@utils/*": ["./src/utils/*"],
+      "@utils": ["./src/utils/index.ts"],
+      "@components/*": ["./src/components/*"],
+      "@components": ["./src/components/index.ts"],
+      "@base/*": ["./src/components/base/*"],
+      "@base": ["./src/components/base/index.ts"],
+      "@refine/*": ["./src/components/refine/*"],
+      "@refine": ["./src/components/refine/index.ts"],
+      "@styles/*": ["./src/styles/*"],
+      "@styles": ["./src/styles/index.ts"],
+      "@enums/*": ["./src/enums/*"],
+      "@enums": ["./src/enums/index.ts"],
+      "@providers/*": ["./src/providers/*"],
+      "@providers": ["./src/providers/index.ts"]
+    }
+  },
+  "include": ["src", "*.ts"],
+  "exclude": ["node_modules", "dist"]
+}

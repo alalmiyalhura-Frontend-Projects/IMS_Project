@@ -1,0 +1,30 @@
+# Pre-push hook for Nesvel monorepo
+# Runs tests and builds before pushing to remote
+
+echo "🔍 Running pre-push checks..."
+
+# Run type checking
+echo "📝 Type checking..."
+pnpm run typecheck
+if [ $? -ne 0 ]; then
+  echo "❌ Type checking failed. Please fix the errors above."
+  exit 1
+fi
+
+# Run tests
+echo "🧪 Running tests..."
+pnpm run test
+if [ $? -ne 0 ]; then
+  echo "❌ Tests failed. Please fix the failing tests above."
+  exit 1
+fi
+
+# Run build
+echo "🏗️  Building..."
+pnpm run build
+if [ $? -ne 0 ]; then
+  echo "❌ Build failed. Please fix the build errors above."
+  exit 1
+fi
+
+echo "✅ Pre-push checks passed!"

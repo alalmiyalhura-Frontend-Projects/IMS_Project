@@ -1,0 +1,87 @@
+{
+  "resource": "users",
+  "label": "Users",
+  "endpoint": "/api/v1/users",
+  "scene": "list",
+  "table": {
+    "columns": [
+      {
+        "key": "id",
+        "label": "ID",
+        "type": "number",
+        "sortable": true,
+        "width": 80
+      },
+      {
+        "key": "name",
+        "label": "Name",
+        "type": "string",
+        "sortable": true,
+        "width": 200
+      },
+      {
+        "key": "email",
+        "label": "Email",
+        "type": "string",
+        "sortable": true,
+        "width": 250
+      },
+      {
+        "key": "created_at",
+        "label": "Created At",
+        "type": "string",
+        "format": "date-time",
+        "sortable": true,
+        "width": 180
+      }
+    ],
+    "pagination": {
+      "enabled": true,
+      "pageSize": 10,
+      "pageSizeOptions": [10, 25, 50, 100]
+    },
+    "sorting": {
+      "enabled": true,
+      "defaultSort": ["created_at", "desc"]
+    },
+    "selection": {
+      "enabled": true,
+      "type": "checkbox"
+    }
+  },
+  "filters": [
+    {
+      "key": "name",
+      "type": "string",
+      "label": "Name",
+      "placeholder": "Search by name..."
+    },
+    {
+      "key": "email",
+      "type": "string",
+      "label": "Email",
+      "placeholder": "Search by email..."
+    }
+  ],
+  "actions": [
+    {
+      "key": "create",
+      "label": "Create User",
+      "type": "primary",
+      "route": "/users/create",
+      "icon": "plus"
+    },
+    {
+      "key": "export",
+      "label": "Export",
+      "type": "secondary",
+      "icon": "download"
+    }
+  ],
+  "meta": {
+    "resource": "users",
+    "scene": "list",
+    "version": "1.0.0",
+    "timestamp": "2024-01-01T00:00:00Z"
+  }
+}

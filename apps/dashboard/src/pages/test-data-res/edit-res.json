@@ -1,0 +1,97 @@
+{
+  "resource": "users",
+  "label": "Edit User",
+  "endpoint": "/api/v1/users",
+  "scene": "edit",
+  "layout": {
+    "type": "tabs",
+    "tabs": [
+      {
+        "key": "basic_info",
+        "label": "Basic Information",
+        "sections": [
+          {
+            "key": "user_details",
+            "label": "User Details",
+            "fields": [
+              {
+                "key": "id",
+                "name": "id",
+                "type": "number",
+                "label": "User ID",
+                "readonly": true,
+                "help_text": "System-generated user identifier"
+              },
+              {
+                "key": "name",
+                "name": "name",
+                "type": "string",
+                "label": "Full Name",
+                "placeholder": "Enter full name",
+                "required": true,
+                "validation": ["required", "min:2", "max:100"],
+                "help_text": "Please enter the user's full name"
+              },
+              {
+                "key": "email",
+                "name": "email",
+                "type": "string",
+                "label": "Email Address",
+                "placeholder": "Enter email address",
+                "required": true,
+                "validation": ["required", "email"],
+                "help_text": "We'll use this email for account notifications"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "permissions",
+        "label": "Permissions",
+        "sections": [
+          {
+            "key": "role_settings",
+            "label": "Role Assignment",
+            "fields": [
+              {
+                "key": "role",
+                "name": "role",
+                "type": "string",
+                "label": "User Role",
+                "required": true,
+                "options": [
+                  { "value": "user", "label": "Regular User" },
+                  { "value": "moderator", "label": "Moderator" },
+                  { "value": "admin", "label": "Administrator" }
+                ],
+                "help_text": "Select the appropriate role for this user"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "actions": [
+    {
+      "key": "save",
+      "label": "Save Changes",
+      "type": "primary",
+      "icon": "save",
+      "method": "put"
+    },
+    {
+      "key": "cancel",
+      "label": "Cancel",
+      "type": "secondary",
+      "route": "/users"
+    }
+  ],
+  "meta": {
+    "resource": "users",
+    "scene": "edit",
+    "version": "1.0.0",
+    "timestamp": "2024-01-01T00:00:00Z"
+  }
+}

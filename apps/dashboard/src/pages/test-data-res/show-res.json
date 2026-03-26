@@ -1,0 +1,84 @@
+{
+  "resource": "users",
+  "label": "User Details",
+  "endpoint": "/api/v1/users",
+  "scene": "show",
+  "layout": {
+    "type": "sections",
+    "sections": [
+      {
+        "key": "basic_info",
+        "label": "Basic Information",
+        "fields": [
+          {
+            "key": "id",
+            "name": "id",
+            "type": "number",
+            "label": "ID",
+            "readonly": true
+          },
+          {
+            "key": "name",
+            "name": "name",
+            "type": "string",
+            "label": "Full Name",
+            "readonly": true
+          },
+          {
+            "key": "email",
+            "name": "email",
+            "type": "string",
+            "label": "Email Address",
+            "readonly": true
+          },
+          {
+            "key": "role",
+            "name": "role",
+            "type": "string",
+            "label": "Role",
+            "readonly": true
+          },
+          {
+            "key": "created_at",
+            "name": "created_at",
+            "type": "string",
+            "label": "Created At",
+            "readonly": true
+          },
+          {
+            "key": "updated_at",
+            "name": "updated_at",
+            "type": "string",
+            "label": "Last Updated",
+            "readonly": true
+          }
+        ]
+      }
+    ]
+  },
+  "actions": [
+    {
+      "key": "edit",
+      "label": "Edit User",
+      "type": "primary",
+      "route": "/users/edit/:id",
+      "icon": "edit"
+    },
+    {
+      "key": "delete",
+      "label": "Delete User",
+      "type": "danger",
+      "icon": "trash",
+      "confirmation": {
+        "title": "Delete User",
+        "message": "Are you sure you want to delete this user? This action cannot be undone."
+      }
+    }
+  ],
+  "meta": {
+    "resource": "users",
+    "scene": "show",
+    "version": "1.0.0",
+    "timestamp": "2024-01-01T00:00:00Z"
+  }
+}
